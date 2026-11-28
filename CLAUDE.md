@@ -515,7 +515,8 @@ Deploy a Vercel, pruebas en preview, ajustes finales, revisión bilingüe.
   vestimenta Formal/Gala y sin fecha límite de RSVP, confirmado por el usuario.
   No modifica la captación de sponsors ni reutiliza su video comercial.
 - **Disponibilidad (2026-10-29):** límite confirmado de 100 personas; contador
-  visible bajo los detalles con 11/100 puestos ocupados por ahora. Valores en
+  visible bajo los detalles con 43/100 puestos ocupados (actualizado el
+  2026-11-28; antes 11/100). Valores en
   `galaEvent.guestCapacity` y `guestSpotsAvailable`, actualización manual sin
   sincronización con el CRM. Copy EN/ES, tipografía y dorado existentes;
   vestimenta «Formal/Gala» / «Formal/Gala attire».
@@ -776,6 +777,9 @@ Deploy a Vercel, pruebas en preview, ajustes finales, revisión bilingüe.
 ---
 
 ## 📒 CHANGELOG DEL PROYECTO
+
+- **2026-11-28** — **Ocupación de la gala: 43/100.** `guestSpotsAvailable` pasa de
+  89 a 57 en `data/christmasGala.ts`; el contador del RSVP muestra 43 ocupados.
 
 - **2026-10-29** — **Vestimenta y ocupación de la gala.** Vestimenta «Formal/Gala»
   en ES y «Formal/Gala attire» en EN. Contador «11/100 puestos ocupados» con

@@ -16,7 +16,7 @@ export const galaEvent = {
   expectedGuests: 100,
   // Confirmed guest limit and manually maintained availability for the RSVP page.
   guestCapacity: 100,
-  guestSpotsAvailable: 89,
+  guestSpotsAvailable: 57,
   // Vertical 9:16 invitation video shown in the sponsor-page hero. Leave null
   // until it exists (the hero shows a "premieres soon" slate). `src` is an
   // absolute URL to an H.264/AAC .mp4 — host it in Vercel Blob, not in git —
