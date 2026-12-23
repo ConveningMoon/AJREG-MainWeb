@@ -3,18 +3,19 @@ import { getTranslations } from "next-intl/server";
 
 const SITE = "https://ajrealestateva.com";
 const copy = {
-  home: { title: "meta.title", description: "meta.description", image: "og" },
-  photos: { title: "meta.photosTitle", description: "meta.description", image: "og" },
-  gift: { title: "reveal.metaTitle", description: "reveal.metaDescription", image: "gift-og" },
+  home: { title: "meta.title", description: "meta.description", image: "og", version: "" },
+  photos: { title: "meta.photosTitle", description: "meta.description", image: "og", version: "" },
+  gift: { title: "reveal.metaTitle", description: "reveal.metaDescription", image: "gift-og", version: "?v=20261223" },
 } as const;
 
 // Unlisted pages: shared by link, kept out of search engines. The share card
-// uses an absolute URL because WhatsApp ignores relative ones.
+// uses an absolute URL because WhatsApp ignores relative ones, and it remembers
+// pictures by address: raise the version when a picture changes.
 export async function galaMetadata(locale: string, path: string, page: keyof typeof copy): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "winterGala" });
   const title = t(copy[page].title);
   const description = t(copy[page].description);
-  const image = `${SITE}/images/events/winter-gala/${copy[page].image}-${locale === "es" ? "es" : "en"}.jpg`;
+  const image = `${SITE}/images/events/winter-gala/${copy[page].image}-${locale === "es" ? "es" : "en"}.jpg${copy[page].version}`;
   return {
     title,
     description,

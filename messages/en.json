@@ -1277,7 +1277,7 @@
       "p1": "We planned the Winter Gala to celebrate with the people who make our work possible: our clients, our sponsors and their families. Seeing you arrive so elegant, share a table and fill the dance floor was our favorite Christmas gift.",
       "p2": "Here are the video and the photos, so you can relive the night and share it with the people you love.",
       "closing": "Merry Christmas and a happy New Year,",
-      "signature": "Adriana, John & Melany"
+      "signature": "from the whole A&J Real Estate Group family"
     },
     "gallery": {
       "title": "How the night went",
@@ -1461,6 +1461,7 @@
     },
     "card": {
       "title": "A free consultation\nfor your next home",
+      "shareTitle": "Gift\ncard",
       "to": "To",
       "from": "From",
       "toEmpty": "someone special",

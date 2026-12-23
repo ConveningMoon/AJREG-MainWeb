@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{locale}}">
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Display; src: url('{{display}}'); font-weight: 400 800; }
+  @font-face { font-family: Body; src: url('{{body}}'); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(ellipse 75% 90% at 56% 46%, #2f5a83, #142d4a 58%, #0a1a2f); font-family: Body, sans-serif; color: #fff7f5; }
+  .frost { position: absolute; inset: 0; background: url('{{frost}}') center / cover; opacity: .5; -webkit-mask: radial-gradient(ellipse 62% 62% at 50% 50%, transparent 55%, #000 105%); }
+  .light { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgb(255 205 130 / .55), rgb(255 190 110 / .3) 62%, transparent 70%); mix-blend-mode: screen; filter: blur(2px); }
+  /* Envelope behind the card, lined with the plaid paper of the raffle gifts. */
+  .envelope { position: absolute; left: 92px; top: 262px; width: 1016px; height: 470px; transform: rotate(-3deg); }
+  .flap { position: absolute; left: 0; right: 0; bottom: 100%; height: 170px; margin-bottom: -1px; clip-path: polygon(0 100%, 46% 5%, 50% 0, 54% 5%, 100% 100%); background: #e9d8d0; }
+  .flap::after { content: ''; position: absolute; inset: 14px 34px 0; clip-path: polygon(0 100%, 46% 5%, 50% 0, 54% 5%, 100% 100%); }
+  .flap::after, .inside { background-color: #1d3d31; background-image:
+    linear-gradient(90deg, rgb(8 24 18 / .55) 0 30%, transparent 30% 48%, rgb(8 24 18 / .5) 48% 57%, transparent 57% 69%, #c9a765 69% 71%, transparent 71% 78%, #c9a765 78% 80%, transparent 80%),
+    linear-gradient(rgb(8 24 18 / .55) 0 30%, transparent 30% 48%, rgb(8 24 18 / .5) 48% 57%, transparent 57% 69%, #c9a765 69% 71%, transparent 71% 78%, #c9a765 78% 80%, transparent 80%); background-size: 92px 92px; }
+  .inside { position: absolute; inset: 0; box-shadow: 0 30px 60px rgb(3 10 20 / .55); }
+  .pocket { position: absolute; left: 92px; top: 262px; width: 1016px; height: 470px; transform: rotate(-3deg); filter: drop-shadow(0 -10px 14px rgb(5 14 26 / .38)); }
+  .pocket i { position: absolute; inset: 0; background: linear-gradient(#fff7f5, #f1e2da); clip-path: polygon(0 47%, 50% 66.5%, 100% 47%, 100% 100%, 0 100%); }
+  .card { position: absolute; left: 168px; top: 50px; width: 864px; height: 530px; transform: rotate(-3deg); border-radius: 26px; overflow: hidden; background: linear-gradient(135deg, #0b1d35, #1f4467 78%, #2d5c86); box-shadow: 0 26px 50px rgb(3 10 20 / .6), 0 3px 0 #e4c88f; }
+  .card .ice { position: absolute; inset: 0; background: url('{{frost}}') center / cover; opacity: .34; -webkit-mask: linear-gradient(115deg, transparent 45%, #000); }
+  .card::after { content: ''; position: absolute; inset: 15px; border: 2px solid rgb(228 200 143 / .85); border-radius: 15px; }
+  .sheen { position: absolute; inset: -30%; background: linear-gradient(112deg, transparent 52%, rgb(255 246 222 / .16) 56%, rgb(255 246 222 / .05) 62%, transparent 63%); }
+  .ribbon { position: absolute; left: 170px; top: 0; bottom: 0; width: 62px; z-index: 1; background: linear-gradient(90deg, #9b7634, #d9b877 22%, #f3e0b4 46%, #cfa962 72%, #94702f); box-shadow: 0 0 16px rgb(0 0 0 / .45); }
+  .bow { position: absolute; left: 31px; top: 42px; width: 340px; z-index: 2; filter: drop-shadow(0 10px 10px rgb(3 10 20 / .5)); }
+  .words { position: absolute; left: 392px; top: 44px; right: 40px; z-index: 2; }
+  .words img { display: block; width: 176px; }
+  h1 { margin-top: 12px; font: 500 112px/.88 Display, serif; letter-spacing: -.03em; }
+  p { margin-top: 26px; font-size: 28px; font-weight: 500; line-height: 1.25; color: #f0d9a6; }
+</style>
+<body>
+  <div class="frost"></div>
+  <span class="light" style="left:30px;top:60px;width:120px;height:120px"></span>
+  <span class="light" style="left:120px;top:190px;width:54px;height:54px;opacity:.7"></span>
+  <span class="light" style="left:1060px;top:36px;width:92px;height:92px"></span>
+  <span class="light" style="left:1120px;top:190px;width:140px;height:140px;opacity:.6"></span>
+  <span class="light" style="left:-40px;top:330px;width:110px;height:110px;opacity:.6"></span>
+  <div class="envelope"><div class="flap"></div><div class="inside"></div></div>
+  <div class="card">
+    <div class="ice"></div><div class="sheen"></div><div class="ribbon"></div>
+    <svg class="bow" viewBox="0 0 400 330">
+      <defs>
+        <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6bf"/><stop offset=".45" stop-color="#d7b46f"/><stop offset="1" stop-color="#9b7634"/></linearGradient>
+        <linearGradient id="b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e6bf"/><stop offset=".45" stop-color="#d7b46f"/><stop offset="1" stop-color="#9b7634"/></linearGradient>
+        <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a682c"/><stop offset="1" stop-color="#6b4f1f"/></linearGradient>
+        <linearGradient id="d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9843f"/><stop offset=".5" stop-color="#ecd6a4"/><stop offset="1" stop-color="#b08a45"/></linearGradient>
+        <radialGradient id="k" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fbeecb"/><stop offset=".5" stop-color="#d9b877"/><stop offset="1" stop-color="#94702f"/></radialGradient>
+      </defs>
+      <path fill="url(#d)" d="M186 142 C164 190 128 236 92 292 L132 280 L150 318 C176 262 196 206 206 152Z"/>
+      <path fill="url(#d)" d="M214 142 C236 190 272 236 308 292 L268 280 L250 318 C224 262 204 206 194 152Z"/>
+      <path fill="url(#c)" d="M200 132 C140 84 84 62 52 78 C36 108 100 152 200 136Z"/>
+      <path fill="url(#c)" d="M200 132 C260 84 316 62 348 78 C364 108 300 152 200 136Z"/>
+      <path fill="url(#a)" d="M200 128 C160 62 84 6 34 30 C-6 52 12 128 66 152 C112 172 164 158 200 140 C150 146 92 134 66 104 C52 82 66 66 92 72 C134 82 172 104 200 128Z"/>
+      <path fill="url(#b)" d="M200 128 C240 62 316 6 366 30 C406 52 388 128 334 152 C288 172 236 158 200 140 C250 146 308 134 334 104 C348 82 334 66 308 72 C266 82 228 104 200 128Z"/>
+      <g fill="none" stroke="#fff4d6" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"><path d="M182 114 C146 66 88 30 50 42"/><path d="M218 114 C254 66 312 30 350 42"/></g>
+      <g fill="none" stroke="#7d5d25" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"><path d="M178 144 C132 154 86 146 58 124"/><path d="M222 144 C268 154 314 146 342 124"/></g>
+      <rect x="172" y="104" width="56" height="58" rx="17" fill="url(#k)"/>
+      <path d="M188 108 C183 124 184 142 190 158 M210 107 C215 124 214 142 208 159" fill="none" stroke="#8a682c" stroke-opacity=".55" stroke-width="2.5"/>
+    </svg>
+    <div class="words"><img src="{{logo}}" alt=""><h1>{{title}}</h1><p>{{line}}</p></div>
+  </div>
+  <div class="pocket"><i></i></div>
+</body>
+</html>

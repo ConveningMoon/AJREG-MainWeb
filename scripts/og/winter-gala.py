@@ -1,14 +1,20 @@
 """Render the Winter Gala 2026 share cards (1200 x 630, EN/ES) with Pillow.
 
-Usage: python scripts/og/winter-gala.py path/to/124-2400.jpg
+Usage: python scripts/og/winter-gala.py path/to/124-2400.jpg   (page and gift)
+       python scripts/og/winter-gala.py                       (gift only)
 Run a Next build first: it reuses the cached EB Garamond and Montserrat fonts.
-Copy comes from messages (`winterGala.hero`).
+Copy comes from messages (`winterGala.hero`, `winterGala.card`). The gift is
+drawn by Chrome or Edge from winter-gala-gift.html.
 """
 from io import BytesIO
 from pathlib import Path
+import base64
+import html
 import json
-import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
@@ -50,85 +56,46 @@ def messages(locale):
     return json.loads((ROOT / f'messages/{locale}.json').read_text(encoding='utf-8'))['winterGala']
 
 
-BOW = (
-    ('#a9843f', 'M57 48 C40 66 34 78 26 88 L42 84 L48 90 C52 76 58 62 62 52'),
-    ('#b8924c', 'M63 48 C80 66 86 78 94 88 L78 84 L72 90 C68 76 62 62 58 52'),
-    ('#d8b878', 'M60 44 C44 14 14 2 6 16 C-2 32 26 52 60 46'),
-    ('#a9843f', 'M60 44 C46 26 28 16 18 22 C14 32 36 44 60 45'),
-    ('#cda967', 'M60 44 C76 14 106 2 114 16 C122 32 94 52 60 46'),
-    ('#98753a', 'M60 44 C74 26 92 16 102 22 C106 32 84 44 60 45'),
-)
+def browser():
+    for path in (r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'):
+        if Path(path).exists():
+            return path
+    found = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('microsoft-edge')
+    if not found:
+        raise RuntimeError('Chrome or Edge is required to draw the gift card.')
+    return found
 
 
-def outline(path):
-    """Flatten the small M/L/C subset of SVG paths used by the bow."""
-    tokens = re.findall(r'[MLC]|-?\d+', path)
-    points, i, command = [], 0, 'M'
-    while i < len(tokens):
-        if tokens[i] in 'MLC':
-            command = tokens[i]
-            i += 1
-            continue
-        count = 6 if command == 'C' else 2
-        values = list(map(int, tokens[i:i + count]))
-        i += count
-        if command != 'C':
-            points.append(tuple(values))
-            continue
-        x0, y0 = points[-1]
-        x1, y1, x2, y2, x3, y3 = values
-        for step in range(1, 25):
-            t = step / 24
-            u = 1 - t
-            points.append((u**3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t**3 * x3,
-                           u**3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t**3 * y3))
-    return points
+def data_uri(content, mime):
+    return f'data:{mime};base64,{base64.b64encode(content).decode()}'
 
 
 def render_gift(locale):
-    """The present a friend receives: same plaid paper, ribbon and bow as the page."""
-    copy = messages(locale)['reveal']
-    w, h = 1200 * S, 630 * S
-    card = Image.new('RGB', (w, h), '#1d3d31')
-    layer = Image.new('RGBA', (w, h))
-    for size, offset, color in ((54, 0, (8, 24, 18, 140)), (15, 86, (8, 24, 18, 128)), (3, 125, (201, 167, 101, 255)), (3, 139, (201, 167, 101, 255))):
-        for axis in (0, 1):
-            lines = Image.new('RGBA', (w, h))
-            d = ImageDraw.Draw(lines)
-            for p in range(offset * S, (w, h)[axis], 186 * S):
-                d.rectangle([p, 0, p + size * S, h] if axis == 0 else [0, p, w, p + size * S], fill=color)
-            layer = Image.alpha_composite(layer, lines)
-    card.paste(layer, (0, 0), layer)
-    draw = ImageDraw.Draw(card)
-    x, y, half = 300 * S, 315 * S, 27 * S
-
-    def foil(i):
-        t = i / (2 * half)
-        a, b, k = ((169, 132, 63), (236, 214, 164), t / .45) if t < .45 else ((236, 214, 164), (169, 132, 63), (t - .45) / .55)
-        return tuple(round(a[c] + (b[c] - a[c]) * k) for c in range(3))
-
-    for i in range(2 * half):
-        draw.line([(0, y - half + i), (w, y - half + i)], fill=foil(i))
-    for i in range(2 * half):
-        draw.line([(x - half + i, 0), (x - half + i, h)], fill=foil(i))
-    k = 2.9 * S
-    for color, path in BOW:
-        draw.polygon([(x + (px - 60) * k, y + (py - 45) * k) for px, py in outline(path)], fill=color)
-    draw.ellipse([x - 10 * k, y - 9 * k, x + 10 * k, y + 9 * k], fill='#e4c88f')
-    # A tag tied to the ribbon carries the words.
-    left, top, right, bottom = 560 * S, 150 * S, 1140 * S, 480 * S
-    draw.rounded_rectangle([left, top, right, bottom], 8 * S, fill=CREAM)
-    size = 78
-    while draw.textlength(copy['metaTitle'], font=face('display', size, 500)) > right - left - 90 * S:
-        size -= 1
-    draw.text((left + 45 * S, 300 * S), copy['metaTitle'], font=face('display', size, 500), fill='#102037', anchor='ls')
-    logo = Image.open(ROOT / 'public/images/logo-white_2.webp').convert('RGBA')
-    logo.thumbnail((170 * S, 100 * S), Image.Resampling.LANCZOS)
-    ink = Image.new('RGBA', logo.size, '#102037')
-    ink.putalpha(logo.getchannel('A'))
-    card.paste(ink, (left + 40 * S, 345 * S), ink)
+    """The card a friend receives, sliding out of its envelope (winter-gala-gift.html)."""
+    card = messages(locale)['card']
+    page = (Path(__file__).parent / 'winter-gala-gift.html').read_text(encoding='utf-8')
+    values = {
+        'locale': locale,
+        'title': '<br>'.join(html.escape(line) for line in card['shareTitle'].split('\n')),
+        'line': '<br>'.join(html.escape(line) for line in card['title'].split('\n')),
+        'display': data_uri(FONTS['display'], 'font/ttf'),
+        'body': data_uri(FONTS['body'], 'font/ttf'),
+        'logo': data_uri((ROOT / 'public/images/logo-white_2.webp').read_bytes(), 'image/webp'),
+        'frost': data_uri((OUT / 'frost.webp').read_bytes(), 'image/webp'),
+    }
+    for key, value in values.items():
+        page = page.replace('{{' + key + '}}', value)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        source, shot = Path(folder) / 'card.html', Path(folder) / 'card.png'
+        source.write_text(page, encoding='utf-8')
+        subprocess.run([
+            browser(), '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--user-data-dir={folder}/profile',
+            f'--force-device-scale-factor={S}', '--window-size=1200,630', '--virtual-time-budget=3000',
+            f'--screenshot={shot}', source.as_uri(),
+        ], check=True, timeout=90, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        picture = Image.open(shot).convert('RGB')
     path = OUT / f'gift-og-{locale}.jpg'
-    card.resize((1200, 630), Image.Resampling.LANCZOS).save(path, quality=88, optimize=True)
+    picture.resize((1200, 630), Image.Resampling.LANCZOS).save(path, quality=88, optimize=True)
     print(path.relative_to(ROOT), path.stat().st_size)
 
 
@@ -159,7 +126,8 @@ def render(locale, photo):
 
 
 if __name__ == '__main__':
-    source = Image.open(sys.argv[1]).convert('RGB')
+    source = Image.open(sys.argv[1]).convert('RGB') if len(sys.argv) > 1 else None
     for language in ('es', 'en'):
-        render(language, source)
+        if source:
+            render(language, source)
         render_gift(language)
