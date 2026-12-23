@@ -1247,5 +1247,255 @@
       "signature": "Con cariño, A&J Real Estate Group",
       "javascript": "Activa JavaScript para abrir la invitación animada y confirmar tu asistencia."
     }
+  },
+  "winterGala": {
+    "meta": {
+      "title": "Winter Gala 2026: video y fotos",
+      "photosTitle": "Todas las fotos · Winter Gala 2026",
+      "description": "Revive la Winter Gala de A&J Real Estate Group: el video y las fotos de la noche del 5 de diciembre.",
+      "imageAlt": "John, Adriana y Melany frente al árbol nevado en la Winter Gala 2026"
+    },
+    "home": "Ir al sitio de A&J Real Estate Group",
+    "hero": {
+      "title": "Winter Gala",
+      "when": "5 de diciembre de 2026, Virginia Beach",
+      "lead": "Pasa. La fiesta sigue aquí: el video, las fotos y un regalo para compartir.",
+      "play": "Ver el video",
+      "photos": "Buscar mis fotos"
+    },
+    "video": {
+      "title": "La noche en video",
+      "length": "1 min 15 s",
+      "error": "No pudimos cargar el video. Revisa tu conexión e inténtalo de nuevo.",
+      "pauseLoop": "Detener el movimiento del fondo",
+      "playLoop": "Activar el movimiento del fondo",
+      "back": "Cerrar video",
+      "continue": "Ver las fotos"
+    },
+    "letter": {
+      "title": "Gracias por regalarnos esta noche",
+      "p1": "Preparamos la Winter Gala para celebrar con quienes hacen posible nuestro trabajo: nuestros clientes, nuestros sponsors y sus familias. Verlos llegar tan elegantes, compartir la mesa y llenar la pista de baile fue nuestro mejor regalo de Navidad.",
+      "p2": "Aquí les dejamos el video y las fotos, para que revivan la noche y la compartan con quienes más quieren.",
+      "closing": "Feliz Navidad y un próspero Año Nuevo,",
+      "signature": "Adriana, John y Melany"
+    },
+    "gallery": {
+      "title": "Así fue la noche",
+      "lead": "Toca cualquier foto para verla en grande, guardarla o compartirla."
+    },
+    "chapters": {
+      "night": {
+        "title": "Todo listo",
+        "body": "Azul hielo, plata y un pastel con casitas vendidas."
+      },
+      "tree": {
+        "title": "Bajo el árbol",
+        "body": "La foto que nadie se quiso perder."
+      },
+      "hosts": {
+        "title": "Los anfitriones",
+        "body": "Adriana, John, Melany y Viviane, listos para la fiesta."
+      },
+      "dinner": {
+        "title": "A la mesa",
+        "body": "La cena, los brindis y unas palabras de agradecimiento."
+      },
+      "gifts": {
+        "title": "Los regalos",
+        "body": "Toca los paquetes para abrirlos."
+      },
+      "dance": {
+        "title": "La pista de baile",
+        "body": "Con música en vivo, nadie se quedó sentado."
+      }
+    },
+    "viewer": {
+      "label": "Visor de fotos",
+      "open": "Ampliar: {alt}",
+      "close": "Cerrar",
+      "prev": "Foto anterior",
+      "next": "Foto siguiente",
+      "goTo": "Ir a la foto {number}",
+      "slideshow": "Pasar las fotos solas",
+      "pause": "Detener",
+      "save": "Me gusta",
+      "saved": "Guardada",
+      "download": "Descargar",
+      "share": "Compartir",
+      "copied": "Enlace copiado",
+      "shareFailed": "No se pudo copiar",
+      "shareTitle": "Winter Gala 2026, A&J Real Estate Group",
+      "counter": "{current} de {total}"
+    },
+    "photos": {
+      "title": "Todas las fotos",
+      "lead": "Búscate, marca tus favoritas con un corazón y descárgalas juntas.",
+      "back": "Volver a la gala",
+      "filterLabel": "Filtrar fotos",
+      "count": "{count, plural, one {# foto} other {# fotos}}",
+      "savedReady": "Tus favoritas se guardan solo en este dispositivo.",
+      "savedEmpty": "Aún no tienes favoritas. Abre una foto y toca el corazón.",
+      "saveAll": "{count, plural, one {Descargar # foto} other {Descargar # fotos}}",
+      "savingAll": "Descargando…",
+      "filters": {
+        "all": "Todas",
+        "portraits": "Retratos",
+        "dinner": "Cena y programa",
+        "gifts": "Regalos",
+        "dance": "Baile",
+        "saved": "Favoritas ({count})"
+      }
+    },
+    "alt": {
+      "portraits": "Invitados posando en la Winter Gala, foto {id}",
+      "dinner": "Invitados durante la cena y el programa, foto {id}",
+      "gifts": "Entrega de regalos en la Winter Gala, foto {id}",
+      "dance": "Invitados y músicos en la pista de baile, foto {id}",
+      "details": "Detalle de la decoración de la Winter Gala, foto {id}",
+      "p124": "John, Adriana y Melany frente al árbol nevado",
+      "p1": "Pastel de la gala con casitas, copos de nieve y el logo de A&J",
+      "p4": "Mesa con platos plateados y servilletas azul hielo",
+      "p7": "Fondo de fotos de la Winter Gala con globos azules y plateados",
+      "p16": "Letrero de bienvenida a la Winter Gala, 5 de diciembre de 2026",
+      "p207": "Mesa de premios con canastas, regalos y rosas",
+      "p223": "Adriana y John junto a la pista de baile",
+      "p161": "Adriana, John, Melany y Viviane junto a las congas",
+      "p289": "Músicos tocando las congas y el güiro"
+    },
+    "sponsors": {
+      "title": "Gracias a nuestros sponsors",
+      "body": "Su apoyo hizo posible esta noche."
+    },
+    "closing": {
+      "title": "Nos vemos en la próxima",
+      "body": "Gracias por llenar la casa de vida.",
+      "again": "Volver a entrar",
+      "contact": "Escríbenos"
+    },
+    "arrival": {
+      "label": "Llegada a la Winter Gala",
+      "hint": "Limpia el cristal. Quizás salgas tú.",
+      "enter": "Entrar"
+    },
+    "wall": {
+      "title": "¿No te encontraste?",
+      "body": "Aquí están las {count} fotos. Márcalas con un corazón y descárgalas juntas.",
+      "button": "Ver todas las fotos"
+    },
+    "booth": {
+      "play": "Pasar las fotos solas",
+      "pause": "Detener"
+    },
+    "table": {
+      "label": "Fotos de la cena",
+      "back": "Ver las anteriores",
+      "forward": "Ver más"
+    },
+    "wrapped": {
+      "open": "Abrir el regalo {number}",
+      "openAll": "Abrir todos"
+    },
+    "dock": {
+      "label": "Navegación de la gala",
+      "video": "Video",
+      "photos": "Fotos",
+      "gift": "Regalo"
+    },
+    "giftSection": {
+      "title": "Regálale a alguien su primer paso",
+      "body": "Crea una tarjeta para esa persona que sueña con tener casa: una consulta gratis con nuestro equipo, en español, inglés o portugués."
+    },
+    "studio": {
+      "progress": "Pasos para crear la tarjeta",
+      "fileName": "tarjeta-de-regalo.jpg",
+      "steps": {
+        "review": "Reseña",
+        "write": "Tarjeta",
+        "ready": "Compartir"
+      },
+      "review": {
+        "title": "Primero, ¿nos dejas una reseña?",
+        "body": "Si has trabajado con A&J, cuéntales a otras familias cómo fue tu experiencia. Toma un minuto.",
+        "write": "Escribir en Google",
+        "continue": "Crear la tarjeta",
+        "voluntary": "La reseña es voluntaria. Puedes crear la tarjeta de todas formas.",
+        "thanks": "Google se abrió en otra pestaña",
+        "thanksBody": "Cuando termines, vuelve aquí para crear la tarjeta. Gracias por tus palabras.",
+        "writeAgain": "Volver a abrir Google"
+      },
+      "write": {
+        "title": "¿Para quién es?",
+        "to": "Para",
+        "toExample": "Nombre de tu amigo",
+        "from": "De parte de",
+        "fromExample": "Tu nombre",
+        "note": "Mensaje",
+        "style": "Diseño",
+        "create": "Crear tarjeta",
+        "back": "Volver a la reseña"
+      },
+      "styles": {
+        "night": "Noche",
+        "frost": "Escarcha",
+        "plaid": "Envoltura"
+      },
+      "ready": {
+        "title": "La tarjeta de {to} está lista",
+        "titlePlain": "Tu tarjeta está lista",
+        "body": "Envíala con un toque. Al abrirla, verá el regalo envuelto.",
+        "whatsapp": "WhatsApp",
+        "email": "Correo",
+        "copy": "Copiar enlace",
+        "copied": "Enlace copiado",
+        "copyFailed": "No se pudo copiar el enlace. Prueba con WhatsApp o correo.",
+        "image": "Guardar imagen",
+        "drawing": "Preparando…",
+        "imageFailed": "No se pudo crear la imagen. El enlace sí funciona.",
+        "edit": "Cambiar la tarjeta",
+        "another": "Hacer otra"
+      },
+      "message": "{to}, te mandé un regalo 🎁 Ábrelo aquí: {url}",
+      "messagePlain": "Te mandé un regalo 🎁 Ábrelo aquí: {url}",
+      "subject": "{from} te envió un regalo",
+      "subjectPlain": "Te enviaron un regalo"
+    },
+    "card": {
+      "title": "Una consulta gratis\npara tu próximo hogar",
+      "to": "Para",
+      "from": "De parte de",
+      "toEmpty": "alguien especial",
+      "fromEmpty": "quien te quiere",
+      "notes": {
+        "dream": "Para cuando empieces a soñar con tu casa.",
+        "love": "Con cariño, para lo que viene.",
+        "start": "Un primer paso, sin compromiso."
+      }
+    },
+    "reveal": {
+      "metaTitle": "Tienes un regalo",
+      "metaDescription": "Alguien pensó en ti. Abre tu tarjeta de A&J Real Estate Group.",
+      "title": "{from} te envió un regalo",
+      "titlePlain": "Te enviaron un regalo",
+      "openTitle": "{to}, esto es para ti",
+      "openTitlePlain": "Esto es para ti",
+      "open": "Abrir el regalo",
+      "whatTitle": "Qué incluye",
+      "what": [
+        "Una conversación con el equipo de A&J sobre comprar o vender casa.",
+        "En español, inglés o portugués.",
+        "Sin costo y sin compromiso."
+      ],
+      "book": "Pedir mi consulta",
+      "whatsapp": "Escribir por WhatsApp",
+      "guidesTitle": "O empieza con una guía gratis",
+      "fine": "La consulta es gratis para todas las personas. Esta tarjeta no tiene valor en efectivo."
+    },
+    "guides": {
+      "hispanic": "Comprar casa siendo familia hispana",
+      "firstHome": "Your First Home in Hampton Roads",
+      "military": "PCS Homebuyers Playbook",
+      "brazilian": "Comprando casa para famílias brasileiras",
+      "newTab": "(se abre en otra pestaña)"
+    }
   }
 }

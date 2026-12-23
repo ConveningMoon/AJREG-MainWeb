@@ -140,6 +140,10 @@ primerizos, clientes de reubicación.
 - `/events/christmas-gala` — **RSVP de invitados** → invitación privada gratuita
   bilingüe, confirmación automática en ITMANO; invitado principal + un acompañante
   adulto como máximo. Se comparte por enlace, sin sitemap/nav y con `noindex`.
+- `/events/winter-gala` — **Winter Gala 2026: video y fotos** → página de recuerdo
+  EN/ES para los asistentes (correo desde ITMANO); `/events/winter-gala/photos` tiene
+  las 282 fotos y `/events/winter-gala/gift` es la tarjeta que abre un amigo. `noindex`, sin nav ni sitemap. `/events/christmas-gala` (RSVP)
+  redirige aquí con un 307 desde el 2026-12-22.
 - `/giveaway` — **Good For Her Giveaway by Melany Valencia** → página de una
   sola pantalla (título, descripción corta y formulario-boleto: nombre, correo,
   celular opcional, consentimiento de correo). Envío a ITMANO (canal
@@ -607,6 +611,57 @@ Deploy a Vercel, pruebas en preview, ajustes finales, revisión bilingüe.
   misma ruta y nieve estática con movimiento reducido. `/intake.js` devuelve
   JavaScript y `window.itmano` existe. Envíos de QA interceptados localmente.
 
+**Mini-Fase 6h.2 — Winter Gala: video y galería para asistentes (2026-12-22)**
+- El evento se llamó **"Winter Gala"** (letrero, fondo de fotos y video), no "Gala
+  Christmas Party"; la página usa ese nombre y la paleta real de la fiesta (azul
+  noche, azul hielo, plata, dorado), aislada en `winter-gala.css`.
+- **Datos:** `src/data/winterGala.ts` (capítulos, 52 destacadas, sponsors, guías) y
+  `winterGalaPhotos.json` (282 fotos: medidas + miniatura borrosa). Los números son los
+  del fotógrafo. Prueba: `winterGala.test.ts`.
+- **Medios en Vercel Blob** (`ajrealestategroup-blob`, carpeta `events/winter-gala/`:
+  `video/`, `photos/{id}-{640,1600}.webp`, `photos/{id}-2400.jpg`, `email/`). Ya van
+  optimizados: se usa `<img srcset>` y no el optimizador de Next. Sin EXIF. Los
+  originales (3.4 GB) no se suben ni se commitean. Para ver la página con archivos
+  locales: `NEXT_PUBLIC_WINTER_GALA_MEDIA_BASE=http://127.0.0.1:3199`.
+- **Concepto (rediseño del 2026-12-22):** el logo de A&J es una casa con ventana de
+  arco. `ArrivalCover` muestra esa casa de noche (`GalaHouse`, HTML/SVG). Detrás del
+  cristal escarchado gira una rueda con 11 fotos de la fiesta y el primer cuadro del
+  video (`wheelPhotos`, motor en
+  `frost-wheel.ts`: un solo canvas y un solo bucle; su geometría se repite en
+  `cover.css`). Se limpia el cristal con el dedo, la rueda da una última vuelta, se
+  detiene en ese cuadro, la ventana se abre y la cámara entra a la portada. Se ve una vez por sesión (`sessionStorage`), se salta con `#ancla` o `?foto=`
+  (`arrival.ts`) y "Volver a entrar" la repite. El cierre vuelve a la casa desde afuera.
+- **Portada = el video** (`HeroVideo.tsx`, decisión del usuario del 2026-12-23; los agentes
+  van en el capítulo Anfitriones): un avance mudo de 12 s en bucle
+  (`video/winter-gala-teaser.mp4`, 2.8 MB, sin textos ni pantallas divididas; empieza en el
+  cuadro del poster) y, al tocarlo, el video completo con sonido en el mismo lugar. El
+  completo no se descarga antes. Sin avance con movimiento reducido o ahorro de datos.
+  Mientras se ve, "Cerrar video" y "Ver las fotos" siempre están a la vista (y Esc).
+- **Anfitriones:** la foto grande es la 161, con los cuatro agentes (Adriana, John, Melany y
+  Viviane, confirmado por el usuario).
+- **Una idea por capítulo** (`Scenes.tsx`, `scenes.css`): `Prints` (fotos que caen a la
+  mesa), `PhotoBooth` (los retratos comparten encuadre: el árbol queda y la gente cambia),
+  `Drapes` (cortinas), `LongTable` (recorrido lateral), `WrappedGifts` (paquetes a cuadros
+  como los de la rifa) y `DanceFloor` (dos filas que se cruzan al bajar). `Letter`: la
+  carta sale del sobre del RSVP. Todo tiene versión quieta con movimiento reducido.
+- **Visor** (`PhotoGallery.tsx`): la foto crece desde su sitio (View Transitions), tira de
+  miniaturas, pase automático, teclado, deslizar, corazón, descargar y compartir.
+  Favoritas en `localStorage` (`favorites.ts`), con filtro y descarga conjunta. Las
+  miniaturas salen de una sola hoja (`thumbs.webp`, orden del manifiesto, 16 por fila):
+  **si cambia el manifiesto hay que regenerarla**. `GalaDock`: Video, Fotos y Regalo.
+- **Tarjeta de regalo** (`GiftStudio`, `lib/gala-gift.ts` + pruebas): reseña → nombres,
+  mensaje y diseño → WhatsApp, correo, enlace o imagen (`gift-image.ts`, canvas local).
+  Los pasos ya visitados se pueden volver a abrir sin perder lo escrito.
+  El amigo la desenvuelve en `/events/winter-gala/gift`. Los nombres viajan **después
+  del `#`**: nunca llegan al servidor. `LocaleSwitcher` conserva el `#`.
+  - **La reseña se pide primero, pero no es obligatoria**, y el texto lo dice. Google
+    prohíbe dar algo a cambio de reseñas: no convertirla en requisito.
+  - El regalo es para el amigo; quien lo envía no recibe nada. No convertirlo en premio por
+    recomendación. `showGiftSection = false` publica sin la sección.
+- **Sponsors:** los seis de `sponsors` en `winterGala.ts`, en etiquetas colgantes.
+- Tarjetas sociales (página y regalo): `python scripts/og/winter-gala.py <124-2400.jpg>`.
+**→ commit:** `feat: winter gala recap page with video and photo gallery`
+
 **Mini-Fase 6i — Good For Her Giveaway (evento de Melany)**
 - **Historia:** nació como un quiz "Home Wellness Check" (6 preguntas + 4 pilares +
   estimación FHA) y el 2026-10-09 se convirtió en un **giveaway**: se eliminó TODO el
@@ -777,6 +832,14 @@ Deploy a Vercel, pruebas en preview, ajustes finales, revisión bilingüe.
 ---
 
 ## 📒 CHANGELOG DEL PROYECTO
+
+- **2026-12-22** — **Winter Gala: página de video y fotos; RSVP cerrado.** Ver
+  **Mini-Fase 6h.2**. `/events/winter-gala`, `/photos` y `/gift` EN/ES, y redirección 307
+  desde la invitación. Llegada animada por la ventana, una escena por capítulo, favoritas
+  y tarjeta de regalo para compartir. Verificado: build, TypeScript, ESLint, pruebas y
+  navegador a 1440×900 y 390×844 con medios locales. **Medios publicados en
+  Vercel Blob el 2026-12-23** (849 archivos; todos los enlaces comprobados y la página
+  probada con ellos en la versión compilada).
 
 - **2026-11-28** — **Ocupación de la gala: 43/100.** `guestSpotsAvailable` pasa de
   89 a 57 en `data/christmasGala.ts`; el contador del RSVP muestra 43 ocupados.

@@ -21,4 +21,6 @@ export const brand = {
     displayName: "A&J Real Estate Group",
   },
   googleMapsUrl: "https://share.google/nIJD0LiznYYfeFsVb",
+  /** Opens the "write a review" form directly. */
+  googleReviewUrl: "https://g.page/r/CbyyXyc2B2OeEAE/review",
 } as const;

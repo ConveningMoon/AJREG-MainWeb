@@ -1,0 +1,142 @@
+/* Letter: a sheet rising out of the envelope guests opened in October. */
+.wg-letter { padding: clamp(4rem, 9vw, 7rem) 1rem clamp(5rem, 10vw, 9rem); background: linear-gradient(var(--color-navy-950), #23425f 55%, #6d90b1); overflow: hidden; }
+.wg-mail { position: relative; max-width: 46rem; margin: 0 auto; padding-bottom: 8.5rem; clip-path: inset(-6rem -2rem 0); }
+.wg-mail-back { position: absolute; inset: auto 0 0; height: 17rem; border-radius: 4px; background: #d9c6bb; }
+.wg-mail-sheet { position: relative; margin: 0 clamp(.75rem, 4vw, 2.75rem); padding: clamp(2.25rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 4.25rem) 6.5rem; background: var(--color-cream); color: var(--color-navy-900); box-shadow: 0 1.5rem 3rem rgb(10 19 33 / .3); }
+.wg-mail-sheet::after, .wg-mail-front::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url('/images/events/christmas-gala-paper-grain.svg'); mix-blend-mode: multiply; opacity: .16; }
+.wg-mail-sheet > p { margin-top: 1.4rem; font-family: var(--font-display); font-size: clamp(1.25rem, 2.3vw, 1.5rem); line-height: 1.5; }
+.wg-mail-sheet h2 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); }
+.wg-letter-closing strong { display: block; margin-top: .3rem; font-size: 1.45em; line-height: 1.2; font-weight: 500; }
+.wg-mail-front { position: absolute; inset: auto 0 0; height: 14rem; filter: drop-shadow(0 -.4rem .8rem rgb(10 19 33 / .16)); }
+.wg-mail-front::before { content: ''; position: absolute; inset: 0; border-radius: 0 0 4px 4px; background: linear-gradient(168deg, #f7e9e2, #ead9d0 60%, #e2cec3); clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); }
+.wg-mail-front::after { clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); }
+.wg-mail-seal { position: absolute; z-index: 1; left: 50%; top: 46%; translate: -50% -50%; display: grid; place-items: center; align-content: center; width: 5.6rem; height: 5.6rem; border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%; background: radial-gradient(circle at 34% 28%, #35618a, #173454 62%, #0f2440); color: #f1dfb8; font-family: var(--font-display); font-size: 1.4rem; line-height: 1.1; box-shadow: 0 .4rem 1rem rgb(10 19 33 / .35), inset 0 0 0 .4rem rgb(255 255 255 / .06), inset 0 0 0 .5rem rgb(10 19 33 / .22); }
+
+/* Prints */
+.wg-prints { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem .5rem; padding: .5rem 0 2.5rem; }
+.wg-print { padding: .5rem .5rem 1.6rem; background: white; box-shadow: 0 .8rem 1.8rem rgb(16 32 55 / .2); }
+.wg-print:nth-child(even) { margin-left: -.4rem; }
+
+/* Photo booth */
+.wg-booth-stage { position: relative; width: 100%; height: min(66vw, 74svh, 52rem); overflow: hidden; background: var(--color-navy-900); }
+.wg-booth-frame { position: absolute; inset: 0; opacity: 0; transition: opacity .55s ease; }
+.wg-booth-frame[data-current] { opacity: 1; z-index: 1; }
+.wg-booth-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; background-size: cover; }
+.wg-booth-flash { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #fffaf0; opacity: 0; animation: wgFlash .5s ease-out; }
+@keyframes wgFlash { from { opacity: .42; } to { opacity: 0; } }
+.wg-booth-open { position: absolute; inset: 0; z-index: 3; display: flex; align-items: start; justify-content: end; padding: 1rem; color: white; cursor: zoom-in; filter: drop-shadow(0 1px 4px rgb(10 19 33 / .7)); }
+.wg-booth-controls { position: absolute; z-index: 4; right: .75rem; bottom: .75rem; display: flex; gap: .4rem; }
+.wg-booth-controls button, .wg-table-controls button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: rgb(10 19 33 / .82); color: var(--color-cream); cursor: pointer; }
+.wg-booth-controls button:hover, .wg-table-controls button:hover { background: var(--color-gold); color: var(--color-navy-950); }
+.wg-booth-strip { position: relative; display: flex; gap: 4px; overflow-x: auto; padding: .5rem 0; scrollbar-width: none; }
+.wg-booth-strip button { flex: 1 0 4.5rem; aspect-ratio: 3 / 2; opacity: .55; cursor: pointer; transition: opacity .25s; }
+.wg-booth-strip button:hover { opacity: .85; }
+.wg-booth-strip [aria-current] { opacity: 1; box-shadow: inset 0 -4px 0 var(--color-gold), 0 4px 0 var(--color-gold); }
+
+/* Drapes */
+.wg-drapes { position: relative; overflow: hidden; }
+.wg-drapes > div { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.wg-drapes .wg-tile:first-child { grid-column: 1 / -1; }
+.wg-drapes .wg-tile img { transform: scale(1.09); transition: transform 2.2s var(--wg-out) .15s; }
+.wg-drapes[data-open] .wg-tile img { transform: none; }
+/* The four agents stand far from the camera: come a little closer. */
+.wg-drapes .wg-tile:first-child img { transform-origin: 51% 62%; transform: scale(1.36); }
+.wg-drapes[data-open] .wg-tile:first-child img { transform: scale(1.24); }
+.wg-drape { position: absolute; top: 0; bottom: 0; width: 52%; pointer-events: none; transition: transform 1.9s cubic-bezier(.6, 0, .15, 1), opacity .6s 1.5s; background:
+  linear-gradient(rgb(255 255 255 / .1), rgb(196 212 228 / .35)),
+  repeating-linear-gradient(90deg, #fdfdfc 0, #e3e9ee 1.1rem, #f8f9f9 1.9rem, #ccd7e0 2.9rem, #fdfdfc 3.6rem); }
+.wg-drape-left { left: 0; transform-origin: left; }
+.wg-drape-right { right: 0; transform-origin: right; scale: -1 1; transform-origin: right; }
+.wg-drapes[data-open] .wg-drape-left { transform: translateX(-100%) skewX(9deg) scaleX(.6); opacity: 0; }
+.wg-drapes[data-open] .wg-drape-right { transform: translateX(-100%) skewX(9deg) scaleX(.6); opacity: 0; }
+
+/* Long table */
+.wg-table { position: relative; }
+.wg-table-track { display: flex; gap: .6rem; overflow-x: auto; scroll-snap-type: x proximity; padding-inline: max(1.25rem, calc((100vw - 84rem) / 2 + 1.25rem)); scrollbar-width: none; }
+.wg-table-track .wg-tile { flex: none; width: min(80vw, 40rem); scroll-snap-align: center; }
+.wg-table-controls { display: flex; gap: .5rem; max-width: 84rem; margin: 1rem auto 0; padding-inline: 1.25rem; }
+
+/* Wrapped gifts (paper, ribbon and bow are shared with the gift page) */
+.wg-wrapped-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.wg-present { position: relative; overflow: hidden; container-type: inline-size; }
+.wg-present:first-child { grid-column: 1 / -1; }
+.wg-present .wg-tile img { transition: transform 1.1s var(--wg-out); }
+.wg-present:not([data-open]) .wg-tile img { transform: scale(1.14); }
+.wg-wrapped > .wg-button { margin-top: 1.25rem; }
+.wg-wrap { position: absolute; inset: 0; z-index: 2; overflow: hidden; cursor: pointer; }
+.wg-paper { position: absolute; top: 0; bottom: 0; width: 50.2%; transition: transform .95s cubic-bezier(.6, 0, .2, 1) .28s; background-color: #1d3d31; background-size: 11.6rem 11.6rem; background-image:
+  linear-gradient(90deg, rgb(8 24 18 / .55) 0 3.4rem, transparent 3.4rem 5.4rem, rgb(8 24 18 / .5) 5.4rem 6.3rem, transparent 6.3rem 7.8rem, #c9a765 7.8rem 7.95rem, transparent 7.95rem 8.7rem, #c9a765 8.7rem 8.85rem, transparent 8.85rem),
+  linear-gradient(rgb(8 24 18 / .55) 0 3.4rem, transparent 3.4rem 5.4rem, rgb(8 24 18 / .5) 5.4rem 6.3rem, transparent 6.3rem 7.8rem, #c9a765 7.8rem 7.95rem, transparent 7.95rem 8.7rem, #c9a765 8.7rem 8.85rem, transparent 8.85rem); }
+.wg-paper-left { left: 0; background-position: right top; box-shadow: inset -.8rem 0 1.4rem -1rem rgb(0 0 0 / .7); }
+.wg-paper-right { right: 0; background-position: left top; box-shadow: inset .8rem 0 1.4rem -1rem rgb(0 0 0 / .7); }
+.wg-ribbon { position: absolute; background: linear-gradient(90deg, #a9843f, #ecd6a4 45%, #b8924c); transition: transform .5s cubic-bezier(.6, 0, .3, 1); }
+.wg-ribbon-v { top: 0; bottom: 0; left: calc(50% - clamp(.6rem, 2.4cqw, 1.1rem)); width: clamp(1.2rem, 4.8cqw, 2.2rem); transform-origin: top; }
+.wg-ribbon-h { left: 0; right: 0; top: calc(50% - clamp(.6rem, 2.4cqw, 1.1rem)); height: clamp(1.2rem, 4.8cqw, 2.2rem); background: linear-gradient(#a9843f, #ecd6a4 45%, #b8924c); transform-origin: right; }
+.wg-wrap .wg-bow { position: absolute; left: 50%; top: 50%; width: clamp(5rem, 30%, 11rem); translate: -50% -50%; filter: drop-shadow(0 .4rem .6rem rgb(0 0 0 / .4)); transition: transform .5s cubic-bezier(.5, -.4, .7, 1), opacity .35s .15s; }
+.wg-wrap:hover .wg-bow { transform: rotate(-5deg) scale(1.06); }
+[data-open] > .wg-wrap, [data-open] > div > .wg-wrap { pointer-events: none; visibility: hidden; transition: visibility 0s 1.3s; }
+[data-open] .wg-wrap .wg-bow { transform: translateY(-60%) rotate(24deg) scale(.7); opacity: 0; }
+[data-open] .wg-ribbon-v { transform: scaleY(0); }
+[data-open] .wg-ribbon-h { transform: scaleX(0); }
+[data-open] .wg-paper-left { transform: translateX(-102%) rotate(-3deg); }
+[data-open] .wg-paper-right { transform: translateX(102%) rotate(3deg); }
+
+/* Dance floor */
+.wg-dance { position: relative; isolation: isolate; overflow: hidden; padding: clamp(4.5rem, 10vw, 8rem) 0; background: linear-gradient(#20124a, #3a1b6e 45%, #161238); color: white; }
+.wg-dance-head { position: relative; max-width: 84rem; margin: 0 auto 2rem; padding-inline: 1.25rem; }
+.wg-dance-head h3 { font-size: clamp(3rem, 9.5vw, 8rem); line-height: .9; letter-spacing: -.04em; }
+.wg-dance-head p { margin-top: 1.8rem; font-size: 1.05rem; color: #d9ccff; }
+.wg-dance-row { position: relative; margin-top: .6rem; }
+.wg-dance-track { display: flex; gap: .6rem; width: max-content; padding-inline: .6rem; transform: translateX(calc(var(--p, 0) * (100vw - 100%))); will-change: transform; }
+.wg-dance-track .wg-tile { width: clamp(16.5rem, 34vw, 33rem); }
+.wg-beams { position: absolute; inset: 0; z-index: -1; mix-blend-mode: screen; }
+.wg-beams i { position: absolute; top: -12%; width: 26vw; height: 135%; transform-origin: 50% 0; clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); opacity: .5; animation: wgBeam 9s ease-in-out infinite alternate; background: linear-gradient(#5d7bff, transparent 82%); }
+.wg-beams i:nth-child(1) { left: 2%; --a: -24deg; --b: 16deg; }
+.wg-beams i:nth-child(2) { left: 26%; --a: 20deg; --b: -14deg; animation-duration: 11s; background: linear-gradient(#ff4fb4, transparent 82%); }
+.wg-beams i:nth-child(3) { left: 50%; --a: -16deg; --b: 22deg; animation-duration: 8s; background: linear-gradient(#34d6e6, transparent 82%); }
+.wg-beams i:nth-child(4) { left: 74%; --a: 26deg; --b: -10deg; animation-duration: 12s; }
+@keyframes wgBeam { from { transform: rotate(var(--a)); } to { transform: rotate(var(--b)); } }
+
+/* Wall of faces */
+.wg-wall { position: relative; display: grid; place-items: center; min-height: min(44rem, 92svh); overflow: hidden; background: var(--color-navy-950); color: var(--color-cream); text-align: center; }
+.wg-wall-photos { position: absolute; inset: -30% -20%; background: url('/images/events/winter-gala/thumbs.webp') center / 96rem auto; transform: perspective(900px) rotateX(24deg) rotateZ(-7deg); animation: wgWall 70s linear infinite; }
+@keyframes wgWall { to { background-position: calc(50% - 96rem) calc(50% + 72rem); } }
+.wg-wall::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at center, rgb(10 19 33 / .94) 25%, rgb(10 19 33 / .45) 75%, rgb(10 19 33 / .7)); }
+.wg-wall > div { position: relative; z-index: 1; padding: 2rem 1.5rem; }
+.wg-wall p { max-width: 28rem; margin: 1.1rem auto 1.6rem; font-size: 1.05rem; color: var(--wg-ice); }
+
+/* Closing: back outside */
+.wg-closing { position: relative; height: max(100svh, 44rem); overflow: hidden; background: linear-gradient(#071222, #14304f 62%, #355a7d); color: var(--color-cream); }
+.wg-closing .wg-house { filter: none; }
+.wg-closing .wg-house-scene { --win: min(46vw, 25svh); --gable: 21svh; top: 36%; }
+.wg-closing .wg-house { width: max(92vw, calc(var(--win) * 2)); }
+.wg-closing .wg-window { margin-top: calc(var(--gable) * .82); }
+.wg-closing .wg-glass { cursor: default; }
+.wg-glass-lit { background: #f6c987 !important; }
+.wg-closing .wg-glass-lit img { opacity: 1; filter: blur(2.5px) saturate(1.2) brightness(1.08); transform: scale(1.06); }
+.wg-closing-copy { position: absolute; z-index: 3; inset: clamp(3.5rem, 10svh, 7rem) 1.25rem auto; text-align: center; }
+.wg-closing-copy p { margin: 1rem 0 1.5rem; color: var(--wg-ice); }
+.wg-closing-copy .wg-actions { justify-content: center; }
+.wg-closing .wg-cover-snow { position: absolute; inset: 0; pointer-events: none; }
+
+@media (min-width: 800px) {
+  .wg-prints { grid-template-columns: repeat(4, 1fr); gap: 0; padding: 1.5rem 1rem 4rem; }
+  .wg-print { padding: .7rem .7rem 2.4rem; }
+  .wg-print, .wg-print:nth-child(even) { margin-inline: -1rem; }
+  .wg-print:hover { z-index: 3; }
+  /* The three hosts large, the two party pictures stacked beside them. */
+  .wg-drapes > div { grid-template-columns: 2fr 1fr; gap: .75rem; }
+  .wg-drapes .wg-tile:first-child { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; min-height: 100%; }
+  .wg-drapes .wg-tile:first-child img { position: absolute; inset: 0; }
+  .wg-wrapped-grid { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .wg-present, .wg-present:first-child { grid-column: span 3; }
+  .wg-present:nth-child(n + 3) { grid-column: span 2; }
+  .wg-closing .wg-house-scene { --win: min(26vw, 30svh); --gable: 25svh; top: 34%; }
+  .wg-closing .wg-house { width: min(56rem, 70vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-wall-photos, .wg-beams i { animation: none; }
+  .wg-booth-frame, .wg-drape, .wg-drapes .wg-tile img { transition: none; }
+  .wg-dance-row { overflow-x: auto; }
+  .wg-dance-track { transform: none; }
+}
