@@ -1,0 +1,201 @@
+/* Winter Gala recap: shared page styles. Arrival, scenes and gift have their own
+   files. Palette taken from the party itself: midnight signage, ice-blue
+   napkins, silver trees, gold ribbon. Global tokens stay untouched. */
+body:has(.winter-gala) [data-site-nav],
+body:has(.winter-gala) [data-site-topbar] { display: none; }
+body:has(.wg-dock) [data-site-footer] { padding-bottom: 5.5rem; }
+html:has(.wg-viewer[open]) { overflow: hidden; }
+/* The site's sticky navbar is hidden here, so anchors need no offset. */
+html:has(.winter-gala) { scroll-padding-top: 0; }
+
+.winter-gala { --wg-ice: #dbe9f4; --wg-frost: #9dbbd8; --wg-silver: #c9d1d9; --wg-pine: #1d3d31; --wg-out: cubic-bezier(.16, 1, .3, 1); flex: 1; background: var(--color-cream); color: var(--color-navy-900); overflow-x: clip; }
+.winter-gala :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 500; text-wrap: balance; }
+.winter-gala :is(h1, h2, h3):focus { outline: none; }
+.winter-gala h2 { font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: .98; letter-spacing: -.03em; }
+.winter-gala p { text-wrap: pretty; }
+.winter-gala :is(a, button, [tabindex='0']):focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+.winter-gala section[id] { scroll-margin-top: 0; }
+
+.wg-header { position: relative; z-index: 2; display: flex; width: 100%; align-items: center; justify-content: space-between; max-width: 90rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
+.wg-header img { width: 6.5rem; height: auto; }
+.wg-header button { min-width: 2.25rem; min-height: 2.75rem; }
+
+/* Buttons */
+.wg-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.wg-button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .85rem 1.6rem; border: 1px solid transparent; border-radius: var(--radius-sm); font-size: .95rem; font-weight: 600; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .2s var(--wg-out); }
+.wg-button:active { transform: scale(.97); }
+.wg-button:disabled { opacity: .6; cursor: wait; }
+.wg-button-gold { background: var(--color-gold); color: var(--color-navy-950); }
+.wg-button-gold:hover { background: #d5b477; }
+.wg-button-line { border-color: color-mix(in srgb, currentColor 50%, transparent); }
+.wg-button-line:hover { border-color: var(--color-gold); }
+.wg-button-navy { background: var(--color-navy-900); color: var(--color-cream); }
+.wg-button-navy:hover { background: var(--color-navy-700); }
+.wg-fine { font-size: .85rem; line-height: 1.6; opacity: .8; }
+
+/* Hero: the room you walk into */
+.wg-hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; background: var(--color-navy-950); color: var(--color-cream); }
+.wg-hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(var(--color-navy-950) 3.4rem, transparent 9rem, transparent 40%, rgb(10 19 33 / .82) 64%, var(--color-navy-950) calc(66svh + 3.3rem)); }
+.wg-stage { position: absolute; z-index: -2; inset: 3.4rem 0 auto; height: 66svh; background: #050b15; }
+.wg-stage video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wg-stage video[hidden] { display: none; }
+.wg-loop { object-fit: cover; }
+.wg-full { object-fit: contain; background: #050b15; }
+.wg-full:focus-visible { outline: 3px solid var(--color-gold); outline-offset: -3px; }
+
+/* The picture is the button: tap anywhere on it. */
+.wg-play { position: absolute; inset: 3.4rem 0 auto; height: 56svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.15rem; cursor: pointer; }
+.wg-play:focus-visible { outline-offset: -6px !important; }
+.wg-play-disc { position: relative; display: grid; place-items: center; width: clamp(5.25rem, 8vw, 7.25rem); aspect-ratio: 1; padding-left: .35rem; border-radius: 50%; background: var(--color-gold); color: var(--color-navy-950); box-shadow: 0 .8rem 2.5rem rgb(5 11 21 / .5); transition: transform .35s var(--wg-out); }
+.wg-play-disc::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-gold); animation: wgPulse 2.6s ease-out infinite; }
+@keyframes wgPulse { from { transform: scale(1); opacity: .9; } 70%, to { transform: scale(1.55); opacity: 0; } }
+.wg-play:hover .wg-play-disc { transform: scale(1.07); }
+.wg-play-label { display: grid; justify-items: center; font-size: 1.1rem; font-weight: 600; text-shadow: 0 1px 12px rgb(5 11 21 / .9), 0 0 3px rgb(5 11 21 / .6); }
+.wg-play-label small { font-size: .85rem; font-weight: 500; }
+.wg-loop-toggle { position: absolute; z-index: 1; top: 4.5rem; right: .85rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgb(10 19 33 / .55); cursor: pointer; }
+.wg-loop-toggle:hover { color: var(--color-gold); }
+.wg-video-error { margin-bottom: 1rem; padding: .8rem 1rem; border-radius: var(--radius-sm); background: var(--color-cream); color: #8f1d2c; font-weight: 600; font-size: .9rem; }
+
+.wg-hero-copy { position: relative; width: 100%; max-width: 90rem; margin: auto auto 0; padding: 0 1.25rem 5.5rem; pointer-events: none; }
+.wg-hero-copy :is(a, button) { pointer-events: auto; }
+.wg-hero h1 { font-size: clamp(4rem, 20.5vw, 8rem); line-height: .8; letter-spacing: -.05em; white-space: nowrap; margin-left: -.04em; }
+.wg-hero-when { margin-top: 1.5rem; font-size: .9rem; font-weight: 600; color: var(--wg-frost); }
+.wg-hero-lead { margin-top: .5rem; max-width: 27rem; font-size: 1.1rem; line-height: 1.55; color: var(--wg-ice); }
+.wg-hero .wg-actions { margin-top: 1.4rem; }
+
+/* While the full video plays, everything else steps aside. */
+.wg-hero[data-playing] { min-height: 0; }
+.wg-hero[data-playing]::after { display: none; }
+.wg-hero[data-playing] .wg-stage { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 9; max-height: 100svh; margin-top: 1rem; }
+.wg-hero[data-playing] .wg-hero-copy { display: none; }
+/* Two ways out, always in sight: back to the cover, or on to the photos. */
+.wg-exit { display: flex; justify-content: space-between; gap: .6rem; padding: .85rem 1rem 1.5rem; }
+.wg-exit button { display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .5rem .9rem; border-radius: 999px; background: rgb(34 53 74 / .92); box-shadow: inset 0 0 0 1px rgb(157 187 216 / .3); font-size: .92rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.wg-exit button:last-child { background: var(--color-gold); color: var(--color-navy-950); }
+.wg-exit button:first-child:hover { background: var(--color-navy-700); }
+.wg-exit button:last-child:hover { background: #d5b477; }
+/* Where the video fills the screen, the exits float above it, away from its controls. */
+@media (min-width: 900px), (max-height: 500px) and (orientation: landscape) {
+  .wg-exit { position: absolute; z-index: 2; inset: 0 0 auto; padding: 1.1rem 1.5rem; pointer-events: none; }
+  .wg-exit button { flex: none; pointer-events: auto; padding-inline: 1.25rem; }
+  .wg-hero[data-playing] .wg-header { display: none; }
+  .wg-hero[data-playing] .wg-stage { margin-top: 0; }
+  .winter-gala:has(.wg-hero[data-playing]) .wg-dock:has([href='#video'][aria-current]) { visibility: hidden; }
+}
+
+/* Gallery frame */
+.wg-gallery { padding: clamp(4rem, 9vw, 8rem) 0 clamp(4rem, 9vw, 7rem); }
+.wg-gallery-head, .wg-chapter { max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; }
+.wg-gallery-head p { margin-top: 1rem; font-size: 1.05rem; color: var(--color-navy-600); }
+.wg-chapter { margin-top: clamp(4.5rem, 10vw, 9rem); }
+.wg-chapter-wide { max-width: none; padding-inline: 0; }
+.wg-chapter-wide .wg-chapter-head { max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; }
+.wg-chapter-head { margin-bottom: 1.75rem; }
+.wg-chapter-head h3 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1; letter-spacing: -.025em; }
+.wg-chapter-head p { margin-top: .5rem; color: var(--color-navy-600); }
+.wg-tile { position: relative; display: block; width: 100%; overflow: hidden; aspect-ratio: 3 / 2; cursor: zoom-in; }
+.wg-tile img { width: 100%; height: 100%; object-fit: cover; background-size: cover; }
+.wg-tile-heart { position: absolute; right: .6rem; bottom: .6rem; color: var(--color-cream); filter: drop-shadow(0 1px 3px rgb(10 19 33 / .8)); }
+.wg-thumb { display: block; width: 100%; height: 100%; background-image: url('/images/events/winter-gala/thumbs.webp'); background-size: 1600% 1800%; }
+
+/* Dock */
+.wg-dock { position: fixed; z-index: 40; left: 50%; bottom: max(.9rem, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; gap: .15rem; padding: .3rem; border-radius: 999px; background: rgb(10 19 33 / .92); color: var(--color-cream); box-shadow: 0 .6rem 2rem rgb(10 19 33 / .35), inset 0 0 0 1px rgb(157 187 216 / .28); }
+.wg-dock a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.05rem; border-radius: 999px; font-size: .88rem; font-weight: 600; transition: background-color .25s, color .25s; }
+.wg-dock a:hover { color: var(--color-gold); }
+.wg-dock a[aria-current] { background: var(--color-gold); color: var(--color-navy-950); }
+
+/* Sponsors: name tags hung on a cord */
+.wg-sponsors { padding: clamp(4rem, 9vw, 7rem) 1.25rem clamp(4.5rem, 9vw, 8rem); background: var(--wg-ice); text-align: center; overflow: hidden; }
+.wg-sponsors > p { margin-top: .9rem; }
+.wg-sponsors ul { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3.25rem 1rem; max-width: 72rem; margin: 3.5rem auto 0; }
+.wg-sponsors ul { --row: 12.25rem; }
+.wg-sponsors ul::before { content: ''; position: absolute; inset: -2.4rem -1.25rem 0; background: repeating-linear-gradient(#a9843f 0 1.5px, transparent 1.5px var(--row)); opacity: .75; }
+.wg-sponsors li { position: relative; display: grid; place-items: center; height: 9rem; padding: 1.4rem 1rem 1rem; background: white; border-radius: 3px; box-shadow: 0 .6rem 1.4rem rgb(16 32 55 / .12); transform-origin: 50% -2.4rem; animation: wgSway 5.5s ease-in-out infinite alternate; }
+.wg-sponsors li:nth-child(even) { animation-delay: -2.1s; animation-duration: 6.4s; }
+.wg-sponsors li:nth-child(3n) { animation-delay: -3.7s; }
+.wg-sponsors li::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - .8rem); width: 1.5px; height: 3.2rem; background: #a9843f; }
+.wg-sponsors li::after { content: ''; position: absolute; top: .45rem; left: calc(50% - .25rem); width: .5rem; height: .5rem; border-radius: 50%; background: var(--wg-ice); box-shadow: inset 0 0 0 1.5px #a9843f; }
+.wg-sponsors img { width: auto; height: auto; max-width: min(100%, 14rem); max-height: 6.8rem; }
+@keyframes wgSway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+
+/* All photos */
+.wg-photos-head { background: var(--color-navy-950); color: var(--color-cream); padding-bottom: 2.5rem; }
+.wg-photos-head > div { max-width: 90rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
+.wg-photos-head h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: .95; letter-spacing: -.035em; }
+.wg-photos-head p { margin-top: .9rem; max-width: 34rem; color: var(--wg-ice); }
+.wg-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-bottom: .5rem; font-size: .9rem; font-weight: 600; color: var(--wg-frost); }
+.wg-back:hover { color: var(--color-gold); }
+.wg-filters { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem max(.75rem, calc((100% - 88.5rem) / 2)); background: var(--color-cream); border-bottom: 1px solid var(--color-navy-100); }
+.wg-filters > div { display: flex; gap: .4rem; overflow-x: auto; padding: 3px; scrollbar-width: none; }
+.wg-filters button { display: inline-flex; align-items: center; gap: .4rem; flex-shrink: 0; min-height: 2.75rem; padding: .4rem 1rem; border: 1px solid var(--color-navy-200); border-radius: 999px; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.wg-filters button[aria-pressed='true'] { background: var(--color-navy-900); border-color: var(--color-navy-900); color: var(--color-cream); }
+.wg-filters p { display: none; flex-shrink: 0; font-size: .85rem; color: var(--color-navy-600); }
+.wg-saved { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; max-width: 90rem; margin: 0 auto; padding: 1.25rem 1.25rem .5rem; }
+.wg-all { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: .4rem; max-width: 90rem; min-height: 50svh; align-content: start; margin: 0 auto; padding: .75rem .75rem 6rem; scroll-margin-top: 4.5rem; }
+.wg-all .wg-tile[data-portrait] { grid-row: span 2; aspect-ratio: auto; }
+.wg-all .wg-tile[data-portrait] img { position: absolute; inset: 0; }
+
+/* Viewer */
+.wg-viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; background: var(--color-navy-950); color: var(--color-cream); }
+.wg-viewer-body { display: grid; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); height: 100%; padding-bottom: env(safe-area-inset-bottom); }
+.wg-viewer svg { flex-shrink: 0; }
+.wg-viewer-bar { display: flex; align-items: center; gap: .25rem; padding: max(.4rem, env(safe-area-inset-top)) .5rem .4rem 1.25rem; }
+.wg-viewer-bar p { margin-right: auto; font-size: .9rem; color: var(--wg-frost); font-variant-numeric: tabular-nums; }
+.wg-viewer-bar button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; cursor: pointer; }
+.wg-viewer-bar button:hover, .wg-viewer-actions :is(a, button):hover { color: var(--color-gold); }
+.wg-viewer-stage { position: relative; display: grid; place-items: center; min-height: 0; touch-action: pan-y pinch-zoom; }
+.wg-viewer-photo { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; }
+.wg-viewer-photo { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; }
+.wg-viewer-step { position: absolute; top: calc(50% - 1.625rem); display: none; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: rgb(34 53 74 / .85); cursor: pointer; }
+.wg-viewer-step:hover { background: var(--color-navy-700); }
+.wg-viewer-prev { left: 1.25rem; }
+.wg-viewer-next { right: 1.25rem; }
+.wg-viewer-actions { display: flex; justify-content: center; gap: .25rem; padding: .5rem .5rem .35rem; }
+.wg-viewer-actions :is(a, button) { display: inline-flex; flex: 1; max-width: 11rem; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; font-size: .88rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.wg-viewer-actions [aria-pressed='true'] { color: #ff9aa8; }
+.wg-viewer-strip { display: flex; gap: 3px; overflow-x: auto; padding: .35rem 50% .9rem; scrollbar-width: none; }
+.wg-viewer-strip button { flex: none; width: 4.2rem; height: 2.8rem; opacity: .45; cursor: pointer; transition: opacity .2s; }
+.wg-viewer-strip button:hover { opacity: .8; }
+.wg-viewer-strip [aria-current] { opacity: 1; outline: 2px solid var(--color-gold); outline-offset: 1px; }
+::view-transition-group(wg-photo) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .9, .25, 1); }
+
+@media (min-width: 700px) {
+  .wg-all { grid-template-columns: repeat(3, 1fr); }
+  .wg-filters p { display: block; }
+  .wg-sponsors ul { grid-template-columns: repeat(3, 1fr); gap: 4rem 2.5rem; }
+  .wg-sponsors ul { --row: 14.5rem; }
+  .wg-sponsors li { height: 10.5rem; }
+}
+@media (min-width: 800px) {
+  .wg-viewer-step { display: grid; }
+}
+@media (min-width: 900px) {
+  .wg-header { padding-inline: 2.5rem; }
+  .wg-stage { inset: 0; height: 100%; }
+  .wg-play { inset: 0; height: 88%; }
+  .wg-loop-toggle { top: 5rem; right: 2.5rem; }
+  .wg-hero::after { background: linear-gradient(rgb(10 19 33 / .6), transparent 18%, transparent 46%, rgb(10 19 33 / .74) 80%, var(--color-navy-950)); }
+  .wg-hero[data-playing] { min-height: 100svh; }
+  .wg-hero[data-playing] .wg-stage { position: absolute; inset: 0; height: 100%; max-height: none; aspect-ratio: auto; margin: 0; }
+  .wg-hero-copy { display: grid; grid-template-columns: auto minmax(20rem, 27rem); align-items: end; justify-content: space-between; gap: 3rem; padding: 0 2.5rem 5.25rem; }
+  .wg-hero h1 { font-size: clamp(7rem, 13.2vw, 13rem); }
+  .wg-hero-when { margin-top: 0; }
+}
+/* Phones on their side: title on the left, play button on the right. */
+@media (max-height: 500px) and (max-width: 899px) and (orientation: landscape) {
+  .wg-stage { inset: 0; height: 100%; }
+  .wg-hero::after { background: linear-gradient(90deg, rgb(10 19 33 / .88) 30%, transparent 75%); }
+  .wg-play { inset: 0 0 0 54%; height: 100%; }
+  .wg-hero h1 { font-size: 4.25rem; }
+  .wg-hero-when { margin-top: 1rem; }
+  .wg-hero-lead { max-width: 22rem; font-size: 1rem; }
+  .wg-hero-copy { padding-bottom: 5rem; }
+}
+@media (min-width: 1100px) { .wg-all { grid-template-columns: repeat(4, 1fr); } }
+@media (prefers-reduced-motion: no-preference) {
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-sponsors li { animation: none; }
+  .wg-play-disc, .wg-button { transition: none; }
+  .wg-play-disc::before { animation: none; }
+}

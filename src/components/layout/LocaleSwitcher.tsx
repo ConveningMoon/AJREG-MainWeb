@@ -15,7 +15,8 @@ export function LocaleSwitcher({ className = "" }: { className?: string }) {
 
   function switchTo(next: string) {
     if (next === locale) return;
-    router.replace(pathname, { locale: next });
+    // Keep the anchor too: gift cards carry their names after the "#".
+    router.replace(`${pathname}${window.location.hash}`, { locale: next });
   }
 
   return (

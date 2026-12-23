@@ -1247,5 +1247,255 @@
       "signature": "With love, A&J Real Estate Group",
       "javascript": "Enable JavaScript to open the animated invitation and confirm your attendance."
     }
+  },
+  "winterGala": {
+    "meta": {
+      "title": "Winter Gala 2026: video and photos",
+      "photosTitle": "All photos · Winter Gala 2026",
+      "description": "Relive the A&J Real Estate Group Winter Gala: the video and photos from the night of December 5.",
+      "imageAlt": "John, Adriana and Melany by the snowy tree at the 2026 Winter Gala"
+    },
+    "home": "Go to the A&J Real Estate Group site",
+    "hero": {
+      "title": "Winter Gala",
+      "when": "December 5, 2026, Virginia Beach",
+      "lead": "Come on in. The party’s still here: the video, the photos and a gift to pass along.",
+      "play": "Watch the video",
+      "photos": "Find my photos"
+    },
+    "video": {
+      "title": "The night on film",
+      "length": "1 min 15 s",
+      "error": "We couldn’t load the video. Check your connection and try again.",
+      "pauseLoop": "Stop the background motion",
+      "playLoop": "Start the background motion",
+      "back": "Close video",
+      "continue": "See the photos"
+    },
+    "letter": {
+      "title": "Thank you for giving us this night",
+      "p1": "We planned the Winter Gala to celebrate with the people who make our work possible: our clients, our sponsors and their families. Seeing you arrive so elegant, share a table and fill the dance floor was our favorite Christmas gift.",
+      "p2": "Here are the video and the photos, so you can relive the night and share it with the people you love.",
+      "closing": "Merry Christmas and a happy New Year,",
+      "signature": "Adriana, John & Melany"
+    },
+    "gallery": {
+      "title": "How the night went",
+      "lead": "Tap any photo to see it full size, save it or share it."
+    },
+    "chapters": {
+      "night": {
+        "title": "Everything ready",
+        "body": "Ice blue, silver and a cake covered in little sold homes."
+      },
+      "tree": {
+        "title": "By the tree",
+        "body": "The photo nobody wanted to miss."
+      },
+      "hosts": {
+        "title": "Your hosts",
+        "body": "Adriana, John, Melany and Viviane, ready for the party."
+      },
+      "dinner": {
+        "title": "At the table",
+        "body": "Dinner, toasts and a few words of thanks."
+      },
+      "gifts": {
+        "title": "The gifts",
+        "body": "Tap the presents to open them."
+      },
+      "dance": {
+        "title": "The dance floor",
+        "body": "With live music, nobody stayed in their seat."
+      }
+    },
+    "viewer": {
+      "label": "Photo viewer",
+      "open": "Enlarge: {alt}",
+      "close": "Close",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "goTo": "Go to photo {number}",
+      "slideshow": "Play the photos",
+      "pause": "Stop",
+      "save": "Like",
+      "saved": "Saved",
+      "download": "Download",
+      "share": "Share",
+      "copied": "Link copied",
+      "shareFailed": "Couldn’t copy",
+      "shareTitle": "Winter Gala 2026, A&J Real Estate Group",
+      "counter": "{current} of {total}"
+    },
+    "photos": {
+      "title": "All the photos",
+      "lead": "Find yourself, mark your favorites with a heart and download them together.",
+      "back": "Back to the gala",
+      "filterLabel": "Filter photos",
+      "count": "{count, plural, one {# photo} other {# photos}}",
+      "savedReady": "Your favorites are saved only on this device.",
+      "savedEmpty": "No favorites yet. Open a photo and tap the heart.",
+      "saveAll": "{count, plural, one {Download # photo} other {Download # photos}}",
+      "savingAll": "Downloading…",
+      "filters": {
+        "all": "All",
+        "portraits": "Portraits",
+        "dinner": "Dinner and program",
+        "gifts": "Gifts",
+        "dance": "Dancing",
+        "saved": "Favorites ({count})"
+      }
+    },
+    "alt": {
+      "portraits": "Guests posing at the Winter Gala, photo {id}",
+      "dinner": "Guests during dinner and the program, photo {id}",
+      "gifts": "Gift giving at the Winter Gala, photo {id}",
+      "dance": "Guests and musicians on the dance floor, photo {id}",
+      "details": "Winter Gala decor detail, photo {id}",
+      "p124": "John, Adriana and Melany by the snowy tree",
+      "p1": "Gala cake with little houses, snowflakes and the A&J logo",
+      "p4": "Table with silver plates and ice-blue napkins",
+      "p7": "Winter Gala photo backdrop with blue and silver balloons",
+      "p16": "Winter Gala welcome sign, December 5, 2026",
+      "p207": "Prize table with baskets, gifts and roses",
+      "p223": "Adriana and John by the dance floor",
+      "p161": "Adriana, John, Melany and Viviane by the congas",
+      "p289": "Musicians playing congas and güiro"
+    },
+    "sponsors": {
+      "title": "Thank you to our sponsors",
+      "body": "Your support made this night possible."
+    },
+    "closing": {
+      "title": "See you at the next one",
+      "body": "Thank you for filling the house with life.",
+      "again": "Come in again",
+      "contact": "Write to us"
+    },
+    "arrival": {
+      "label": "Arriving at the Winter Gala",
+      "hint": "Wipe the glass. You might be in there.",
+      "enter": "Come in"
+    },
+    "wall": {
+      "title": "Didn’t spot yourself?",
+      "body": "All {count} photos are here. Mark them with a heart and download them together.",
+      "button": "See all the photos"
+    },
+    "booth": {
+      "play": "Play the photos",
+      "pause": "Stop"
+    },
+    "table": {
+      "label": "Dinner photos",
+      "back": "See previous",
+      "forward": "See more"
+    },
+    "wrapped": {
+      "open": "Open present {number}",
+      "openAll": "Open them all"
+    },
+    "dock": {
+      "label": "Gala navigation",
+      "video": "Video",
+      "photos": "Photos",
+      "gift": "Gift"
+    },
+    "giftSection": {
+      "title": "Give someone their first step",
+      "body": "Make a card for the person who dreams of owning a home: a free consultation with our team, in English, Spanish or Portuguese."
+    },
+    "studio": {
+      "progress": "Steps to make the card",
+      "fileName": "gift-card.jpg",
+      "steps": {
+        "review": "Review",
+        "write": "Card",
+        "ready": "Share"
+      },
+      "review": {
+        "title": "First, would you leave us a review?",
+        "body": "If you’ve worked with A&J, tell other families how it went. It takes a minute.",
+        "write": "Write on Google",
+        "continue": "Make the card",
+        "voluntary": "The review is optional. You can make the card either way.",
+        "thanks": "Google opened in another tab",
+        "thanksBody": "When you’re done, come back here to make the card. Thank you for your words.",
+        "writeAgain": "Open Google again"
+      },
+      "write": {
+        "title": "Who is it for?",
+        "to": "To",
+        "toExample": "Your friend’s name",
+        "from": "From",
+        "fromExample": "Your name",
+        "note": "Message",
+        "style": "Design",
+        "create": "Make the card",
+        "back": "Back to the review"
+      },
+      "styles": {
+        "night": "Night",
+        "frost": "Frost",
+        "plaid": "Gift wrap"
+      },
+      "ready": {
+        "title": "{to}’s card is ready",
+        "titlePlain": "Your card is ready",
+        "body": "Send it with one tap. They’ll find it wrapped when they open it.",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "copy": "Copy link",
+        "copied": "Link copied",
+        "copyFailed": "The link couldn’t be copied. Try WhatsApp or email.",
+        "image": "Save image",
+        "drawing": "Preparing…",
+        "imageFailed": "The image couldn’t be created. The link still works.",
+        "edit": "Change the card",
+        "another": "Make another"
+      },
+      "message": "{to}, I sent you a gift 🎁 Open it here: {url}",
+      "messagePlain": "I sent you a gift 🎁 Open it here: {url}",
+      "subject": "{from} sent you a gift",
+      "subjectPlain": "Someone sent you a gift"
+    },
+    "card": {
+      "title": "A free consultation\nfor your next home",
+      "to": "To",
+      "from": "From",
+      "toEmpty": "someone special",
+      "fromEmpty": "a friend",
+      "notes": {
+        "dream": "For when you start dreaming of a home.",
+        "love": "With love, for what comes next.",
+        "start": "A first step, no strings attached."
+      }
+    },
+    "reveal": {
+      "metaTitle": "You have a gift",
+      "metaDescription": "Someone thought of you. Open your card from A&J Real Estate Group.",
+      "title": "{from} sent you a gift",
+      "titlePlain": "Someone sent you a gift",
+      "openTitle": "{to}, this is for you",
+      "openTitlePlain": "This is for you",
+      "open": "Open the gift",
+      "whatTitle": "What’s inside",
+      "what": [
+        "A conversation with the A&J team about buying or selling a home.",
+        "In English, Spanish or Portuguese.",
+        "No cost and no obligation."
+      ],
+      "book": "Ask for my consultation",
+      "whatsapp": "Message on WhatsApp",
+      "guidesTitle": "Or start with a free guide",
+      "fine": "The consultation is free for everyone. This card has no cash value."
+    },
+    "guides": {
+      "hispanic": "Guía para familias hispanas",
+      "firstHome": "Your First Home in Hampton Roads",
+      "military": "PCS Homebuyers Playbook",
+      "brazilian": "Comprando casa para famílias brasileiras",
+      "newTab": "(opens in a new tab)"
+    }
   }
 }

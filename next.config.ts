@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: "/hogar", destination: "/es/hogar", permanent: false },
       // The giveaway first shipped at /wellness; keep any link already shared alive.
       { source: "/:locale(en|es)/wellness", destination: "/:locale/giveaway", permanent: false },
+      // The 2026 gala is over: old invitation links land on its video and photos.
+      // Temporary, so the RSVP page can be reused. /sponsors is not affected.
+      { source: "/:locale(en|es)/events/christmas-gala", destination: "/:locale/events/winter-gala", permanent: false },
     ];
   },
   async rewrites() {
