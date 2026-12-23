@@ -659,7 +659,12 @@ Deploy a Vercel, pruebas en preview, ajustes finales, revisión bilingüe.
   - El regalo es para el amigo; quien lo envía no recibe nada. No convertirlo en premio por
     recomendación. `showGiftSection = false` publica sin la sección.
 - **Sponsors:** los seis de `sponsors` en `winterGala.ts`, en etiquetas colgantes.
-- Tarjetas sociales (página y regalo): `python scripts/og/winter-gala.py <124-2400.jpg>`.
+- Tarjetas sociales: `python scripts/og/winter-gala.py <124-2400.jpg>` (página y regalo) o sin
+  argumento (solo regalo). El enlace de regalo muestra una tarjeta con lazo saliendo de su sobre,
+  dibujada con Chrome/Edge desde `scripts/og/winter-gala-gift.html`. Si cambia la imagen, subir
+  `version` en `metadata.ts`: WhatsApp la recuerda por dirección.
+- **Correo a los asistentes:** ITMANO solo envía texto (escapa el HTML), con emojis,
+  `{{customer_name}}`, enlaces automáticos, baja y dirección postal. No prepararlo en HTML.
 **→ commit:** `feat: winter gala recap page with video and photo gallery`
 
 **Mini-Fase 6i — Good For Her Giveaway (evento de Melany)**
@@ -832,6 +837,9 @@ Deploy a Vercel, pruebas en preview, ajustes finales, revisión bilingüe.
 ---
 
 ## 📒 CHANGELOG DEL PROYECTO
+
+- **2026-12-23** — **Winter Gala: tarjeta de regalo al compartir y firma.** Nueva imagen EN/ES
+  para el enlace de regalo y carta firmada «de parte de toda la familia A&J Real Estate Group».
 
 - **2026-12-22** — **Winter Gala: página de video y fotos; RSVP cerrado.** Ver
   **Mini-Fase 6h.2**. `/events/winter-gala`, `/photos` y `/gift` EN/ES, y redirección 307
